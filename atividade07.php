@@ -1,48 +1,47 @@
-
-    <?php
-    if($_SERVER["REQUEST_METHOD"]=="POST"){        
+   <?php
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $num = $_POST["num"];
-        
-        if($num <= 2000){
+
+        if ($num <= 2000) {
             $mensagem = "Você está insento ao imposto de renda!";
-        }
-        else{
+        } else {
             $imposto = $num * 0.275;
             $mensagem = "O valor do imposto é: R$ $imposto.";
-
         }
-        
     }
-    
-        
     ?>
-    
-    <!DOCTYPE html>
-<html lang="pt-br">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividade 07</title>
-    <link rel="stylesheet" href="style.css">
+   <!DOCTYPE html>
+   <html lang="pt-br">
 
-</head>
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Atividade 07</title>
+       <link rel="stylesheet" href="style.css">
 
-<body>
-    <div class="container">
-        <h2>Calculo de IR</h2>
+   </head>
 
-        <form action="" method="post">
+   <body>
+       <div class="container">
+           <h2>Calculo de IR</h2>
 
-            <label for="num">Salário:</label>
-            <input type="number" name="num" required>
-            <button type="submit">Verificar</button>
+           <form action="" method="post">
 
-        </form>
-        <?php echo "<br><br>" .$mensagem; ?>
-       
-    </div>
+               <label for="num">Salário:</label>
+               <input type="number" name="num" required>
+               <button type="submit">Verificar</button>
 
-</body>
+           </form>
 
-</html>
+           <?php
+            if (isset($mensagem)) {
+                echo "<br><br>" . $mensagem;
+            }
+            ?>
+
+       </div>
+
+   </body>
+
+   </html>

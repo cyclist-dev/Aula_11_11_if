@@ -9,11 +9,8 @@
         else{
             $mensagem = "Não há desconto nesta compra.";
 
-        }
-        
-    }
-    
-        
+        }        
+    }        
     ?>
     
     <!DOCTYPE html>
@@ -29,16 +26,20 @@
 
 <body>
     <div class="container">
-        <h2>Verifique se há descontos na compra:</h2>
+        <h2>Verificar desconto:</h2>
 
-        <form action="" method="post">
-
-            <label for="num">Valor da compra:</label>
+        <form action="" method="post">            
+        
             <input type="number" name="num" required>
             <button type="submit">Verificar</button>
 
         </form>
-        <?php echo "<br><br>" .$mensagem; ?>
+
+        <?php
+        if (isset($mensagem)) {
+        echo "<br><br>" . $mensagem;
+        }
+        ?>
        
     </div>
 

@@ -1,22 +1,16 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    <?php
-    if($_SERVER["REQUEST_METHOD"]=="POST"){
-
-        $num = $_POST["num"];
-        if($num >= 0){
-            echo"$num é um número positivo.";
-        }
-        else{
-            echo"$num é um número negativo.";
-
-        }
-        
+    $num = $_POST["num"];
+    if ($num >= 0) {
+        $mensagem = "$num é um número positivo.";
+    } else {
+        $mensagem = "$num é um número negativo.";
     }
-    
-        
-    ?>
-    
-    <!DOCTYPE html>
+}
+?>
+
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
@@ -29,15 +23,16 @@
 
 <body>
     <div class="container">
-        <h2>Verifique um número:</h2>
+        <h2>Verifique número positivo:</h2>
 
         <form action="" method="post">
 
-            <label for="num">Número</label>
             <input type="number" name="num" min=none required>
             <button type="submit">Verificar</button>
 
         </form>
+
+        <?php echo "<br><br>" . $mensagem; ?>
     </div>
 
 </body>

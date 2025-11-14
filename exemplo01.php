@@ -1,22 +1,4 @@
-
-    <?php
-    if($_SERVER["REQUEST_METHOD"]=="POST"){
-
-        $idade = $_POST["idade"];
-        if($idade >= 18){
-            echo"Você é maior de idade";
-        }
-        else{
-            echo"Você é menor de idade";
-
-        }
-        
-    }
-    
-        
-    ?>
-    
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
@@ -39,6 +21,19 @@
 
         </form>
     </div>
+
+    <?php
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+
+        $idade = $_POST["idade"];
+        if ($idade >= 18) {
+            echo "Você é maior de idade";
+        } else {
+            echo "Você é menor de idade";
+        }
+    }
+
+    ?>
 
 </body>
 

@@ -7,17 +7,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($num1 >= $num2 && $num1 >= $num3) {
         $maior = $num1;
-    } 
-    else if ($num2 >= $num1 && $num2 >= $num3) {
+    } else if ($num2 >= $num1 && $num2 >= $num3) {
         $maior = $num2;
-    } 
-    else {
+    } else {
         $maior = $num3;
     }
 
     $mensagem = "<h3>O maior número é: $maior</h3>";
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -43,15 +40,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <label for="num3">Terceiro valor: </label>
             <input type="number" name="num3" required><br><br>
 
-            <input type="submit" value="Resultado:">
+            <input type="submit" value="Resultado">
         </form>
 
-        <?php 
+        <?php
         if (isset($mensagem)) {
             echo "<br><br>" . $mensagem;
         }
         ?>
+
     </div>
+
 </body>
 
 </html>

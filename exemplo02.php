@@ -1,17 +1,3 @@
-<?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nota1 = $_POST["nota1"];
-    $nota2 = $_POST["nota2"];
-    $media = ($nota1 + $nota2) / 2;
-    if($media >=7){
-        echo"Sua média é: " .$media."<br>". "Você foi aprovado!";
-    }
-    else{
-        echo"Sua média é: " .$media. "<br>". "Você foi reprovado!";
-    }
-}
-?>
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -37,8 +23,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <button type="submit">Calcular Média</button>
         </form>
 
-
     </div>
+    <?php
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $nota1 = $_POST["nota1"];
+        $nota2 = $_POST["nota2"];
+        $media = ($nota1 + $nota2) / 2;
+        if ($media >= 7) {
+            echo "Sua média é: " . $media . "<br>" . "Você foi aprovado!";
+        } else {
+            echo "Sua média é: " . $media . "<br>" . "Você foi reprovado!";
+        }
+    }
+    ?>
 
 </body>
 

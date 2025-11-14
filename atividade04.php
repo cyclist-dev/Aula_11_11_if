@@ -9,11 +9,8 @@
         else{
             $mensagem = "É um dia fresco.";
 
-        }
-        
-    }
-    
-        
+        }        
+    }        
     ?>
     
     <!DOCTYPE html>
@@ -29,16 +26,20 @@
 
 <body>
     <div class="container">
-        <h2>Medidor de calor</h2>
+        <h2>Medidor de calor em C°</h2>
 
         <form action="" method="post">
-
-            <label for="temperatura">Insira a temperatura</label>
+        
             <input type="number" name="temperatura" required>
             <button type="submit">Verificar</button>
 
         </form>
-        <?php echo "<br><br>" .$mensagem; ?>
+
+        <?php
+        if (isset($mensagem)) {
+        echo "<br><br>" . $mensagem;
+        }
+        ?>
        
     </div>
 

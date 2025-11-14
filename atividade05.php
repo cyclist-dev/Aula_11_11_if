@@ -1,22 +1,16 @@
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    <?php
-    if($_SERVER["REQUEST_METHOD"]=="POST"){
-
-        $num = $_POST["num"];
-        if($num % 3 == 0 && $num % 5 == 0){
-            $mensagem = "Múltiplo de 3 e 5!";
-        }
-        else{
-            $mensagem = "Não é múltiplo de 3 e 5.";
-
-        }
-        
+    $num = $_POST["num"];
+    if ($num % 3 == 0 && $num % 5 == 0) {
+        $mensagem = "Múltiplo de 3 e 5";
+    } else {
+        $mensagem = "Não é múltiplo de 3 e 5";
     }
-    
-        
-    ?>
-    
-    <!DOCTYPE html>
+}
+?>
+
+<!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
@@ -33,13 +27,17 @@
 
         <form action="" method="post">
 
-            <label for="num">Número:</label>
             <input type="number" name="num" required>
             <button type="submit">Verificar</button>
 
         </form>
-        <?php echo "<br><br>" .$mensagem; ?>
-       
+
+        <?php
+        if (isset($mensagem)) {
+            echo "<br><br>" . $mensagem;
+        }
+        ?>
+
     </div>
 
 </body>
